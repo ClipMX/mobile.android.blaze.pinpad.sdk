@@ -15,6 +15,12 @@ internal object ClipApps {
     // La entry activity se queda con el namespace de PinPad aunque el applicationId lleve sufijo.
     val PINPAD_ENTRY = ComponentName(PINPAD_PACKAGE, "$PINPAD_BASE_PACKAGE.shared.ui.MainActivity")
 
+    // SHA-256 del certificado de cada app. Solo se validan las que tienen entrada, y la lista de cada una
+    // tiene que incluir todos sus certificados: si falta uno, esa app deja de poder cobrar.
+    val TRUSTED_CERTIFICATES: Map<String, Set<String>> = mapOf(
+        BLAZE_BASE_PACKAGE to setOf("fb0ae134fe0eb50a6faa0861f7f427ba5ee4fa4b5ad1ee7ce893f70b76965419")
+    )
+
     // El orden es el del selector cuando hay más de una instalada.
     val ALLOWED_PACKAGES = listOf(PINPAD_PACKAGE, SMARTPOS_PACKAGE, BLAZE_PACKAGE)
 }
