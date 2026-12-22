@@ -6,6 +6,11 @@ interface PaymentListener {
 
     fun onSuccess(result: PaymentResult)
 
+    /**
+     * Invoked when the Clip app closes without a result. It usually means the payment was cancelled,
+     * but NOT always that nothing was charged: it is also invoked if the Clip app is closed by the
+     * system after charging. Check the status of the order before charging again.
+     */
     fun onCancelled()
 
     fun onFailure(code: String)

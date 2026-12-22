@@ -26,6 +26,21 @@ interface ClipResultManager {
     )
 
     /**
+     * Same as the other [setSuccessResult], also reporting the id of the order. It is an overload,
+     * not a new parameter, so libraries built against older SDKs keep working.
+     *
+     * @param pinpadRequestId id of the order in the Clip Pinpad API.
+     */
+    fun setSuccessResult(
+        activity: Activity,
+        reference: String,
+        amount: String,
+        receiptNumber: String,
+        wasSessionReplaced: Boolean,
+        pinpadRequestId: String?
+    ) = setSuccessResult(activity, reference, amount, receiptNumber, wasSessionReplaced)
+
+    /**
      * Set result when login process is finished and has a successful response.
      *
      * @param activity The activity that will be finished.
@@ -68,6 +83,20 @@ interface ClipResultManager {
         errorCode: String,
         wasSessionReplaced: Boolean = false
     )
+
+    /**
+     * Same as the other [setErrorResult], also reporting the id of the order.
+     *
+     * @param pinpadRequestId id of the order in the Clip Pinpad API.
+     */
+    fun setErrorResult(
+        activity: Activity,
+        reference: String,
+        amount: String,
+        errorCode: String,
+        wasSessionReplaced: Boolean,
+        pinpadRequestId: String?
+    ) = setErrorResult(activity, reference, amount, errorCode, wasSessionReplaced)
 
     /**
      * Get result from payment process as string.
