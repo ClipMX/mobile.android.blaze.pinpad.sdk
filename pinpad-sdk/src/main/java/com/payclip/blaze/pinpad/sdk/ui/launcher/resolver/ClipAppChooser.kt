@@ -148,7 +148,7 @@ internal object ClipAppChooser {
     private class Palette(val surface: Int, val text: Int, val handle: Int, val accent: Int) {
         companion object {
             fun of(configuration: Configuration): Palette {
-                val dark = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+                val dark = (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
                 return if (dark) {
                     Palette(surface = 0xFF2B2B2F.toInt(), text = 0xFFE6E6EA.toInt(), handle = 0xFF6B6B72.toInt(), accent = 0xFF9DB7FF.toInt())
                 } else {
