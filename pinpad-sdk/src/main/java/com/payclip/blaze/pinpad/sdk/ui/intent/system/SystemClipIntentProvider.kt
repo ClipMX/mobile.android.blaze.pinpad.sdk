@@ -3,6 +3,7 @@ package com.payclip.blaze.pinpad.sdk.ui.intent.system
 import android.content.Intent
 import android.os.Build.VERSION.SDK_INT
 import android.os.Build.VERSION_CODES.TIRAMISU
+import androidx.core.os.BundleCompat
 import com.google.gson.Gson
 import com.payclip.blaze.pinpad.sdk.BuildConfig
 import com.payclip.blaze.pinpad.sdk.domain.models.login.ClipPaymentLogin
@@ -108,7 +109,9 @@ internal class SystemClipIntentProvider : ClipIntentProvider {
                 PaymentPreferences::class.java
             )
 
-            else -> intent.extras?.getParcelable(PAYMENT_PREFERENCES_EXTRA)
+            else -> intent.extras?.let {
+                BundleCompat.getParcelable(it, PAYMENT_PREFERENCES_EXTRA, PaymentPreferences::class.java)
+            }
         }
         return preferences ?: PaymentPreferences()
     }
@@ -124,7 +127,9 @@ internal class SystemClipIntentProvider : ClipIntentProvider {
                 ClipPaymentLogin::class.java
             )
 
-            else -> intent.extras?.getParcelable(CLIP_LOGIN_CREDENTIALS_EXTRA)
+            else -> intent.extras?.let {
+                BundleCompat.getParcelable(it, CLIP_LOGIN_CREDENTIALS_EXTRA, ClipPaymentLogin::class.java)
+            }
         }
 
         return if (loginCredentials?.userAccount.isNullOrEmpty() || loginCredentials?.passwordAccount.isNullOrEmpty())
