@@ -53,6 +53,32 @@ class ClipAppSignatureVerifierTest {
     }
 
     @Test
+    fun `Blaze se acepta con la firma actual y con la nueva`() {
+        val verifier = ClipAppSignatureVerifier(packageManager, sdkInt = 28)
+
+        listOf(CURRENT_CERT, NEW_CERT).forEach { cert ->
+            every { packageManager.hasSigningCertificate(BLAZE, any(), any()) } answers {
+                secondArg<ByteArray>().joinToString("") { "%02x".format(it) } == cert
+            }
+            assertTrue(cert, verifier.isTrusted(BLAZE))
+        }
+    }
+
+    @Test
+    fun `antes de Android 9 tambien acepta cualquiera de las firmas registradas`() {
+        val hashes = listOf(clipCert, otherCert).map { cert ->
+            MessageDigest.getInstance("SHA-256").digest(cert).joinToString("") { "%02x".format(it) }
+        }
+        val verifier = ClipAppSignatureVerifier(packageManager, mapOf(BLAZE to hashes.toSet()), sdkInt = 27)
+
+        givenSignatures(clipCert)
+        assertTrue(verifier.isTrusted(BLAZE))
+
+        givenSignatures(otherCert)
+        assertTrue(verifier.isTrusted(BLAZE))
+    }
+
+    @Test
     fun `los builds de prueba de Blaze no se validan y el de produccion si`() {
         every { packageManager.hasSigningCertificate(any<String>(), any(), any()) } returns false
         val verifier = ClipAppSignatureVerifier(packageManager, sdkInt = 28)
@@ -79,5 +105,7 @@ class ClipAppSignatureVerifierTest {
 
     private companion object {
         const val BLAZE = "com.payclip.clip"
+        const val CURRENT_CERT = "fb0ae134fe0eb50a6faa0861f7f427ba5ee4fa4b5ad1ee7ce893f70b76965419"
+        const val NEW_CERT = "e88db42ee817b9b1badf7c82fcf38d50ae2f6f5964ff75e683f4399175590150"
     }
 }

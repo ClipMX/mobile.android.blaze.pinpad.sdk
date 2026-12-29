@@ -18,7 +18,10 @@ internal object ClipApps {
     // SHA-256 del certificado de cada app. Solo se validan las que tienen entrada, y la lista de cada una
     // tiene que incluir todos sus certificados: si falta uno, esa app deja de poder cobrar.
     val TRUSTED_CERTIFICATES: Map<String, Set<String>> = mapOf(
-        BLAZE_BASE_PACKAGE to setOf("fb0ae134fe0eb50a6faa0861f7f427ba5ee4fa4b5ad1ee7ce893f70b76965419")
+        BLAZE_BASE_PACKAGE to setOf(
+            "fb0ae134fe0eb50a6faa0861f7f427ba5ee4fa4b5ad1ee7ce893f70b76965419", // firma actual
+            "e88db42ee817b9b1badf7c82fcf38d50ae2f6f5964ff75e683f4399175590150" // firma nueva
+        )
     )
 
     // El orden es el del selector cuando hay más de una instalada.
