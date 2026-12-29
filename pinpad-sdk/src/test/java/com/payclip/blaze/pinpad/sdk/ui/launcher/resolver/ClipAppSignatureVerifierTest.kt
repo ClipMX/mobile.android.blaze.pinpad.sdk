@@ -53,6 +53,16 @@ class ClipAppSignatureVerifierTest {
     }
 
     @Test
+    fun `los builds de prueba de Blaze no se validan y el de produccion si`() {
+        every { packageManager.hasSigningCertificate(any<String>(), any(), any()) } returns false
+        val verifier = ClipAppSignatureVerifier(packageManager, sdkInt = 28)
+
+        assertTrue(verifier.isTrusted("$BLAZE.dev"))
+        assertTrue(verifier.isTrusted("$BLAZE.testing"))
+        assertFalse(verifier.isTrusted(BLAZE))
+    }
+
+    @Test
     fun `las firmas registradas son SHA-256 en hexadecimal en minusculas`() {
         val hashes = ClipApps.TRUSTED_CERTIFICATES.values.flatten()
 
