@@ -221,6 +221,8 @@ internal class ActivityClipLauncher(
                     )
                 }
             }
+
+            ClipAppResolution.NotAvailable -> throw ApplicationNotFoundException()
         }
     }
 

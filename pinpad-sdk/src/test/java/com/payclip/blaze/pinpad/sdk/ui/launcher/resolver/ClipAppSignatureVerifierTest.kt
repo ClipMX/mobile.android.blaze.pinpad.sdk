@@ -49,7 +49,27 @@ class ClipAppSignatureVerifierTest {
 
     @Test
     fun `un package sin firmas registradas no se valida`() {
-        assertTrue(ClipAppSignatureVerifier(packageManager, trusted).isTrusted("com.payclip.blaze.pinpad"))
+        assertTrue(ClipAppSignatureVerifier(packageManager, trusted).isTrusted("com.payclip.blaze.smartpos"))
+    }
+
+    @Test
+    fun `PinPad se acepta con la firma de cada canal y rechaza otra`() {
+        val verifier = ClipAppSignatureVerifier(packageManager, sdkInt = 28)
+
+        listOf(ARGON_CERT, SODIUM_CERT, NITROGEN_CERT, PLAY_CERT).forEach { cert ->
+            givenSigningCertificate(PINPAD, cert)
+            assertTrue(cert, verifier.isTrusted(PINPAD))
+        }
+
+        // La release de Clip (la de Blaze) no vale para PinPad: en terminales va firmado por el fabricante.
+        givenSigningCertificate(PINPAD, CURRENT_CERT)
+        assertFalse(verifier.isTrusted(PINPAD))
+    }
+
+    private fun givenSigningCertificate(packageName: String, sha256: String) {
+        every { packageManager.hasSigningCertificate(packageName, any(), any()) } answers {
+            secondArg<ByteArray>().joinToString("") { "%02x".format(it) } == sha256
+        }
     }
 
     @Test
@@ -107,5 +127,10 @@ class ClipAppSignatureVerifierTest {
         const val BLAZE = "com.payclip.clip"
         const val CURRENT_CERT = "fb0ae134fe0eb50a6faa0861f7f427ba5ee4fa4b5ad1ee7ce893f70b76965419"
         const val NEW_CERT = "e88db42ee817b9b1badf7c82fcf38d50ae2f6f5964ff75e683f4399175590150"
+        const val PINPAD = "com.payclip.blaze.pinpad"
+        const val ARGON_CERT = "961f61d0e3998c3e190383f81cc12a4f8731122c61cb773efb9019a4414c1a8f"
+        const val SODIUM_CERT = "007b88bb750bad453a42ce6d69a89765fe5de282eb217f1f4e71259f1ab2b644"
+        const val NITROGEN_CERT = "fd0b760178a9c396c8db613dd30e70a3deeae50658e183edb9fa95aaa5830543"
+        const val PLAY_CERT = "98334964dbaefa3797efb815bcc3d45be2ca98188c1cbc16274033f24ce53f90"
     }
 }

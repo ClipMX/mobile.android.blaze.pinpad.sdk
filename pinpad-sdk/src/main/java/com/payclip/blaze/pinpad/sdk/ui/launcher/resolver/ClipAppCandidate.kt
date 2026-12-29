@@ -19,4 +19,7 @@ internal enum class ResolvedBy(val value: String) {
 internal sealed interface ClipAppResolution {
     data class Launch(val candidate: ClipAppCandidate, val resolvedBy: ResolvedBy) : ClipAppResolution
     data class Choose(val candidates: List<ClipAppCandidate>) : ClipAppResolution
+
+    /** No hay candidatas y el PinPad del fallback no está instalado o su firma no es de Clip. */
+    data object NotAvailable : ClipAppResolution
 }

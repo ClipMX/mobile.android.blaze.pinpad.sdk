@@ -22,10 +22,15 @@ internal class ClipAppResolver(
             .sortedBy { allowedPackages.indexOf(it.packageName) }
 
         return when {
-            candidates.isEmpty() -> ClipAppResolution.Launch(
-                candidate = ClipAppCandidate(fallback, fallback.packageName),
-                resolvedBy = ResolvedBy.FALLBACK
-            )
+            // El fallback también se verifica: apunta a un package que otra app podría estar usando.
+            candidates.isEmpty() -> if (isTrusted(fallback.packageName)) {
+                ClipAppResolution.Launch(
+                    candidate = ClipAppCandidate(fallback, fallback.packageName),
+                    resolvedBy = ResolvedBy.FALLBACK
+                )
+            } else {
+                ClipAppResolution.NotAvailable
+            }
 
             candidates.size == 1 -> ClipAppResolution.Launch(candidates.single(), ResolvedBy.ACTION)
 

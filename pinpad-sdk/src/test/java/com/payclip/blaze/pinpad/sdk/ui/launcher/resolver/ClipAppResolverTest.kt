@@ -81,6 +81,13 @@ class ClipAppResolverTest {
         assertEquals(ClipAppResolution.Launch(smartpos, ResolvedBy.ACTION), result)
     }
 
+    @Test
+    fun `si el PinPad del fallback no es de confianza, no se lanza nada`() {
+        val result = resolver.resolve(emptyList(), rememberedPackage = null) { it != PINPAD }
+
+        assertEquals(ClipAppResolution.NotAvailable, result)
+    }
+
     private fun candidate(packageName: String) =
         ClipAppCandidate(mockComponent(packageName, "MainActivity"), label = packageName)
 
