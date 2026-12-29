@@ -31,4 +31,15 @@ class PaymentResultTest {
             Boolean::class.javaPrimitiveType, Int::class.javaPrimitiveType, marker
         )
     }
+
+    @Test
+    fun `se conserva el copy anterior y no pierde el id de la orden`() {
+        val string = String::class.java
+        val copy = PaymentResult::class.java.getDeclaredMethod(
+            "copy", string, string, string, string, string, Boolean::class.javaPrimitiveType
+        )
+        val result = PaymentResult("REF", "approved", "10.00", pinpadRequestId = "pinpad-1")
+
+        assertEquals(result.copy(amount = "20.00"), copy.invoke(result, "REF", "approved", "20.00", null, null, false))
+    }
 }

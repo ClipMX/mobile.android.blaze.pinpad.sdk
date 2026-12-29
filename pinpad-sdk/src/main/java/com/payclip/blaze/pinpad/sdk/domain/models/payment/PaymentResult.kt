@@ -33,4 +33,15 @@ data class PaymentResult(
         receiptNumber: String? = null,
         wasSessionReplaced: Boolean = false
     ) : this(reference, status, amount, tipAmount, receiptNumber, wasSessionReplaced, null)
+
+    /** Keeps the previous copy in the bytecode, for the same reason. */
+    @Deprecated("Binary compatibility only", level = DeprecationLevel.HIDDEN)
+    fun copy(
+        reference: String = this.reference,
+        status: String = this.status,
+        amount: String = this.amount,
+        tipAmount: String? = this.tipAmount,
+        receiptNumber: String? = this.receiptNumber,
+        wasSessionReplaced: Boolean = this.wasSessionReplaced
+    ) = PaymentResult(reference, status, amount, tipAmount, receiptNumber, wasSessionReplaced, pinpadRequestId)
 }
