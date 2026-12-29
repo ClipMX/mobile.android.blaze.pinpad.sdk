@@ -74,6 +74,13 @@ class ClipAppResolverTest {
         assertEquals(ClipAppResolution.Choose(listOf(pinpad, smartpos)), result)
     }
 
+    @Test
+    fun `una app con package de Clip pero otra firma se descarta`() {
+        val result = resolver.resolve(listOf(blaze, smartpos), rememberedPackage = BLAZE) { it != BLAZE }
+
+        assertEquals(ClipAppResolution.Launch(smartpos, ResolvedBy.ACTION), result)
+    }
+
     private fun candidate(packageName: String) =
         ClipAppCandidate(mockComponent(packageName, "MainActivity"), label = packageName)
 

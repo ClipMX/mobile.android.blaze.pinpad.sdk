@@ -623,6 +623,17 @@ clipPayment.Builder().addListener(new PaymentListener() {
 | `amount`        | String | Amount requested to pay                                                                                                                  |
 | `receiptNumber` | String | If the transaction was successful this attribute contains the payment receipt number generated. In another case the value will be `null` |
 | `wasSessionReplaced` | Boolean | `true` when the PinPad application had an active session of a **different** account and it was replaced by the credentials provided through `setLoginCredentials` before processing the payment. `false` when there was no session, the session already belonged to the provided account, or no credentials were provided. Not available on `onCancelled()` (no result payload) |
+| `pinpadRequestId` | String | Id of the order in the Clip Pinpad API, to confirm the payment from your server. `null` when the order was not created or the installed Clip app does not send it yet |
+
+### Confirm the payment before charging again
+
+- **`onCancelled()` does not guarantee that nothing was charged.** It is also invoked if the Clip app is closed by the
+  system after charging. Check the order before starting a new payment for the same sale.
+- **Confirm from your server** with the `pinpadRequestId` of the result, or the `id` of the
+  <a href="#webhook-result">webhook</a> when there is no result (for example, on `onCancelled()`).
+- **If the terminal reports `approved` and the API does not yet, treat the payment as pending and do not charge again.**
+  The terminal may have charged without being able to notify the API.
+- **Use a different `reference` for each sale**, so you can find its order.
 
 ### Session handling with `setLoginCredentials`
 
@@ -667,7 +678,8 @@ To read `wasSessionReplaced` on declined payments too, override the optional
 
 The SDK opens the Clip app installed on the device that declares the `com.payclip.action.CLIP_PAYMENT` action:
 **PinPad**, **SmartPOS** or the **Clip app** (`com.payclip.clip`). If more than one is installed, the SDK asks the
-user which one to use and can remember the choice. If none is found, it falls back to PinPad.
+user which one to use and can remember the choice. If none is found, it falls back to PinPad. The Clip app is only used if
+it is signed by Clip.
 
 ### Error Codes in Terminal SDK
 

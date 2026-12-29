@@ -30,6 +30,7 @@ import com.payclip.blaze.pinpad.sdk.ui.launcher.resolver.ClipAppChooser
 import com.payclip.blaze.pinpad.sdk.ui.launcher.resolver.ClipAppQuery
 import com.payclip.blaze.pinpad.sdk.ui.launcher.resolver.ClipAppResolution
 import com.payclip.blaze.pinpad.sdk.ui.launcher.resolver.ClipAppResolver
+import com.payclip.blaze.pinpad.sdk.ui.launcher.resolver.ClipAppSignatureVerifier
 import com.payclip.blaze.pinpad.sdk.ui.launcher.resolver.ClipApps
 import com.payclip.blaze.pinpad.sdk.ui.launcher.resolver.ResolvedBy
 
@@ -194,7 +195,12 @@ internal class ActivityClipLauncher(
         }
 
         val store = ClipAppChoiceStore(context)
-        val resolution = resolver.resolve(ClipAppQuery(context).findCandidates(), store.get())
+        val signatureVerifier = ClipAppSignatureVerifier(context.packageManager)
+        val resolution = resolver.resolve(
+            found = ClipAppQuery(context).findCandidates(),
+            rememberedPackage = store.get(),
+            isTrusted = signatureVerifier::isTrusted
+        )
 
         when (resolution) {
             is ClipAppResolution.Launch -> launchCandidate(launcher, intent, resolution)

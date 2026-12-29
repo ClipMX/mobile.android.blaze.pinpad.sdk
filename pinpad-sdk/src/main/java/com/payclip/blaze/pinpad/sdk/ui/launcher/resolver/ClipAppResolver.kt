@@ -11,9 +11,13 @@ internal class ClipAppResolver(
     private val fallback: ComponentName
 ) {
 
-    fun resolve(found: List<ClipAppCandidate>, rememberedPackage: String?): ClipAppResolution {
+    fun resolve(
+        found: List<ClipAppCandidate>,
+        rememberedPackage: String?,
+        isTrusted: (packageName: String) -> Boolean = { true }
+    ): ClipAppResolution {
         val candidates = found
-            .filter { it.packageName in allowedPackages }
+            .filter { it.packageName in allowedPackages && isTrusted(it.packageName) }
             .distinctBy { it.packageName }
             .sortedBy { allowedPackages.indexOf(it.packageName) }
 

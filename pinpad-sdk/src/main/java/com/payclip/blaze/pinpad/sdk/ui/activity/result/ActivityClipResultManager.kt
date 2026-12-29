@@ -17,13 +17,23 @@ class ActivityClipResultManager : ClipResultManager {
         amount: String,
         receiptNumber: String,
         wasSessionReplaced: Boolean
+    ) = setSuccessResult(activity, reference, amount, receiptNumber, wasSessionReplaced, null)
+
+    override fun setSuccessResult(
+        activity: Activity,
+        reference: String,
+        amount: String,
+        receiptNumber: String,
+        wasSessionReplaced: Boolean,
+        pinpadRequestId: String?
     ) {
         val result = PaymentResult(
             reference = reference,
             status = PAYMENT_RESPONSE_APPROVED_STATUS,
             amount = amount,
             receiptNumber = receiptNumber,
-            wasSessionReplaced = wasSessionReplaced
+            wasSessionReplaced = wasSessionReplaced,
+            pinpadRequestId = pinpadRequestId
         )
 
         activity.setResult(
@@ -69,12 +79,22 @@ class ActivityClipResultManager : ClipResultManager {
         amount: String,
         errorCode: String,
         wasSessionReplaced: Boolean
+    ) = setErrorResult(activity, reference, amount, errorCode, wasSessionReplaced, null)
+
+    override fun setErrorResult(
+        activity: Activity,
+        reference: String,
+        amount: String,
+        errorCode: String,
+        wasSessionReplaced: Boolean,
+        pinpadRequestId: String?
     ) {
         val result = PaymentResult(
             reference = reference,
             status = PAYMENT_RESPONSE_ERROR_STATUS,
             amount = amount,
-            wasSessionReplaced = wasSessionReplaced
+            wasSessionReplaced = wasSessionReplaced,
+            pinpadRequestId = pinpadRequestId
         )
 
         activity.setResult(
