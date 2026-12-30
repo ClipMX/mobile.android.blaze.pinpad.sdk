@@ -727,6 +727,8 @@ with a description of the error:
 | CANCELLED                               | The transaction was cancelled.                                                                                                                                      | 
 | UNKNOWN_ERROR                           | An unknown error occurred.                                                                                                                                          |
 | TRANSACTION_IN_PROGRESS                 | The Clip app is already processing another payment. Retry once it finishes.                                                                                         |
+| NO_SESSION                              | The Clip app has no active session. Log in to the Clip app, or send the credentials with the payment, and retry. The payment was NOT processed.                     |
+| APP_TO_APP_DISABLED                     | The account is not enabled to take SDK payments with the Clip app. Use PinPad or SmartPOS, or contact Clip. The payment was NOT processed.                          |
 | PINPAD_TERMINAL_TIMEOUT_EXCEPTION       | Unable to connect to pinpad terminal. Please check your internet connection in desired pinpad terminal or check that you have entered the correct serial_number_pos |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>    
