@@ -8,5 +8,7 @@
         <intent>
             <action android:name="com.payclip.action.CLIP_PAYMENT" />
         </intent>
+        <!-- Para leer la firma de un PinPad que no declare CLIP_PAYMENT antes del fallback. -->
+        <package android:name="com.payclip.blaze.pinpad" />
     </queries>
 </manifest>
